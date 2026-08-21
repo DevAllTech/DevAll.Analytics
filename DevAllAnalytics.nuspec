@@ -2,7 +2,7 @@
 <package>
   <metadata>
     <id>DevAllAnalytics</id>
-    <version>0.0.2</version>
+    <version>0.1.0</version>
     <authors>DevAll Tech</authors>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">MIT</license>
@@ -10,9 +10,15 @@
     <iconUrl>https://www.devalltech.com.br/favicon.png</iconUrl>
     <description>SDK oficial do DevAll Tech Analytics para aplicações .NET. Permite o envio de eventos, erros, logs e métricas do seu sistema diretamente para a plataforma DevAll Tech Analytics.</description>
     <releaseNotes>
-      - Primeira versão do SDK DevAll Analytics para .NET
-      - Suporte a envio de eventos com categorização
-      - Envio de payloads e deviceId
+      0.1.0
+      - baseUrl configuravel para ambientes self-hosted/staging
+      - Retry automatico com backoff exponencial (5xx e falhas de rede)
+      - Modo batch (/events/batch) com flush por tamanho e por tempo
+      - Truncamento automatico de message em 500 caracteres
+      - deviceId persistente por instalacao
+      - HttpClient injetavel para testes
+      - Correcao: Content-Type sem charset (evita rejeicao em alguns servidores)
+      - Correcao: campo ip omitido quando nulo (nao envia mais 0.0.0.0)
     </releaseNotes>
     <tags>analytics logging telemetry devall sdk</tags>
     <repository type="git" url="https://github.com/DevAllTech/DevAll.Analytics" />

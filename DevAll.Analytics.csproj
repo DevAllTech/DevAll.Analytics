@@ -8,7 +8,7 @@
     <EnablePreviewMsBuildFeatures>true</EnablePreviewMsBuildFeatures>
 
     <PackageId>DevAllAnalytics</PackageId>
-    <Version>0.0.2</Version>
+    <Version>0.1.0</Version>
     <Authors>DevAll Tech</Authors>
     <Company>DevAll Tech</Company>
     <Description>SDK oficial do DevAll Tech Analytics para aplicações .NET</Description>
