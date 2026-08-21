@@ -139,7 +139,7 @@ namespace DevAll.Analytics
                 _queue.Clear();
             }
 
-            await SendEventsAsync(events);
+            await SendEventsAsync(events).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace DevAll.Analytics
 
                     if (status >= 500 && attempt < _maxRetries)
                     {
-                        await Task.Delay(TimeSpan.FromSeconds(1 << attempt)).ConfigureAwait(false);
+                        await Task.Delay(BackoffDelay(attempt)).ConfigureAwait(false);
                         continue;
                     }
 
@@ -196,7 +196,7 @@ namespace DevAll.Analytics
                 }
                 catch (Exception) when (attempt < _maxRetries)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(1 << attempt)).ConfigureAwait(false);
+                    await Task.Delay(BackoffDelay(attempt)).ConfigureAwait(false);
                 }
                 catch (Exception)
                 {
@@ -204,6 +204,14 @@ namespace DevAll.Analytics
                     return;
                 }
             }
+        }
+
+        // Exponential backoff (1s, 2s, 4s, ...), capped at 64s to avoid overflow
+        // and unbounded waits when MaxRetries is configured high.
+        private static TimeSpan BackoffDelay(int attempt)
+        {
+            var exponent = Math.Min(attempt, 6);
+            return TimeSpan.FromSeconds(1 << exponent);
         }
 
         private static string Truncate(string value, int max)
