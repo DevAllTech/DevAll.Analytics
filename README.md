@@ -10,11 +10,17 @@ Capture logs, erros, métricas e comportamentos dos seus aplicativos com facilid
 
 ## ✨ Recursos
 
-- ✅ Envio de eventos por tipo (error, warning, info, log, etc)
+- ✅ Envio de eventos por tipo (error, warning, info, log, metric, custom)
 - ✅ Identificação por token do projeto
 - ✅ Suporte a múltiplos ambientes (dev, staging, prod)
 - ✅ Registro de payloads e informações do dispositivo
-- ✅ Leve, simples e pronto para produção
+- ✅ `deviceId` persistente por instalação (rastreio de origem)
+- ✅ URL da API configurável (self-hosted / staging)
+- ✅ Retry automático com backoff exponencial em falhas (5xx / rede)
+- ✅ Modo batch (`/events/batch`) com flush por tamanho e por tempo
+- ✅ Truncamento automático de `message` em 500 caracteres
+- ✅ `HttpClient` injetável para testes
+- ✅ Leve e pronto para produção
 
 ---
 
@@ -30,16 +36,18 @@ dotnet add package DevAllAnalytics
 
 ## 🛠️ Como usar
 
-### 1. Inicialize com o token do seu projeto:
+### 1. Crie uma instância com o token do seu projeto:
 
 ```csharp
-DevAllAnalytics.Init("SEU_TOKEN_DO_PROJETO");
+using DevAll.Analytics;
+
+var analytics = new DevAllAnalytics("SEU_TOKEN_DO_PROJETO");
 ```
 
 ### 2. Envie um evento:
 
 ```csharp
-await DevAllAnalytics.TrackEventAsync(
+await analytics.TrackEventAsync(
     type: DevAllEventType.Error,
     environment: DevAllEnvironment.Dev,
     category: "Login",
@@ -47,15 +55,42 @@ await DevAllAnalytics.TrackEventAsync(
     payload: new {
         email = "teste@exemplo.com",
         erro = "Senha inválida"
-    },
-    deviceInfo: new {
-        platform = "Windows",
-        osVersion = Environment.OSVersion.ToString(),
-        locale = "pt-BR",
-        isPhysicalDevice = true
     }
 );
 ```
+
+O `deviceInfo` é preenchido automaticamente quando omitido. O `ip` é opcional
+e só é enviado quando informado explicitamente.
+
+---
+
+## ⚙️ Configuração avançada
+
+Passe um `DevAllAnalyticsOptions` no construtor:
+
+```csharp
+var analytics = new DevAllAnalytics("SEU_TOKEN", new DevAllAnalyticsOptions
+{
+    BaseUrl      = "https://api-logs.suaempresa.com/api/v1", // self-hosted
+    EnableBatch  = true,                                     // agrupa eventos
+    BatchSize    = 20,                                       // flush a cada 20
+    FlushInterval = TimeSpan.FromSeconds(15),                // ...ou a cada 15s
+    MaxRetries   = 3,                                        // tentativas em falha
+    // HttpClient = meuHttpClient,                           // injeção p/ testes
+});
+
+// Envie eventos normalmente; em modo batch eles são enfileirados.
+await analytics.TrackEventAsync(/* ... */);
+
+// Force o envio do que está na fila:
+await analytics.FlushAsync();
+
+// Ao encerrar, o Dispose faz flush do que restou:
+await analytics.DisposeAsync();
+```
+
+> 💡 Reutilize a mesma instância de `DevAllAnalytics` na aplicação. Quando você
+> injeta um `HttpClient`, ele **não** é descartado pelo SDK (o dono é você).
 
 ---
 

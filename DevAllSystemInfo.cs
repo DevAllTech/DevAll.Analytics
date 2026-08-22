@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Text.Json.Serialization;
 
 public static class DevAllSystemInfo
 {
@@ -31,8 +32,16 @@ public static class DevAllSystemInfo
 
 public class DevAllDeviceInfo
 {
+    // camelCase on the wire to stay consistent with the Flutter/TS SDKs.
+    [JsonPropertyName("platform")]
     public string Platform { get; set; } = "";
+
+    [JsonPropertyName("osVersion")]
     public string OSVersion { get; set; } = "";
+
+    [JsonPropertyName("locale")]
     public string Locale { get; set; } = "";
+
+    [JsonPropertyName("isPhysicalDevice")]
     public bool IsPhysicalDevice { get; set; } = true;
 }
