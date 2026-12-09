@@ -15,7 +15,7 @@ namespace DevAll.Analytics
     /// </summary>
     public class DevAllAnalytics : IAsyncDisposable, IDisposable
     {
-        private const string DefaultBaseUrl = "https://api-logs.devalltech.com.br/api/v1";
+        private const string DefaultBaseUrl = "https://api-analytics.devalltech.dev/api/v1";
         private const int MaxMessageLength = 500;
 
         private static readonly JsonSerializerOptions JsonOptions = new()
