@@ -4,7 +4,20 @@ using System.Text.Json.Serialization;
 
 public static class DevAllSystemInfo
 {
-    public static string Platform => RuntimeInformation.OSDescription;
+    /// <summary>
+    /// Normalized platform name, the same vocabulary the Flutter SDK sends
+    /// (<c>android</c>, <c>ios</c>, <c>windows</c>, <c>macos</c>, <c>linux</c>, <c>unknown</c>), so the
+    /// dashboard can group devices across SDKs. The full OS description is in <see cref="OSDescription"/>.
+    /// </summary>
+    public static string Platform =>
+        OperatingSystem.IsAndroid() ? "android" :
+        OperatingSystem.IsIOS() ? "ios" :
+        OperatingSystem.IsWindows() ? "windows" :
+        OperatingSystem.IsMacOS() ? "macos" :
+        OperatingSystem.IsLinux() ? "linux" :
+        "unknown";
+
+    public static string OSDescription => RuntimeInformation.OSDescription;
 
     public static string OSVersion => Environment.OSVersion.Version.ToString();
 
