@@ -8,14 +8,29 @@
     <EnablePreviewMsBuildFeatures>true</EnablePreviewMsBuildFeatures>
 
     <PackageId>DevAllAnalytics</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>DevAll Tech</Authors>
     <Company>DevAll Tech</Company>
     <Description>SDK oficial do DevAll Tech Analytics para aplicações .NET</Description>
     <PackageTags>analytics;logging;monitoring;devall</PackageTags>
     <RepositoryUrl>https://github.com/DevAllTech/DevAll.Analytics</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/DevAllTech/DevAll.Analytics</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
+
+  <!-- README and license go inside the package (NuGet shows them on nuget.org). -->
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Lets the test project reach the internal hooks (clock, crash reporting). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="DevAll.Analytics.Tests" />
+  </ItemGroup>
 
   <!-- The test project lives under tests/ and must not be compiled into the SDK. -->
   <ItemGroup>

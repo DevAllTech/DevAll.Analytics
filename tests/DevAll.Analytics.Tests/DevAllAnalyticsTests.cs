@@ -15,6 +15,7 @@ public class DevAllAnalyticsTests
 
         options ??= new DevAllAnalyticsOptions();
         options.HttpClient = new HttpClient(handler);
+        options.StorageDirectory ??= TestSupport.NewStorageDir();
 
         return (new DevAllAnalytics("tok-123", options), handler);
     }
@@ -169,7 +170,11 @@ public class DevAllAnalyticsTests
     {
         var handler = new CapturingHandler();
         var client = new HttpClient(handler);
-        var sdk = new DevAllAnalytics("tok", new DevAllAnalyticsOptions { HttpClient = client });
+        var sdk = new DevAllAnalytics("tok", new DevAllAnalyticsOptions
+        {
+            HttpClient = client,
+            StorageDirectory = TestSupport.NewStorageDir(),
+        });
 
         await sdk.DisposeAsync();
 
