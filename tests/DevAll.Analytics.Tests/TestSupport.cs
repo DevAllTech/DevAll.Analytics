@@ -29,7 +29,7 @@ internal static class TestSupport
         return (new DevAllAnalytics("test-token", options), handler, options.StorageDirectory!);
     }
 
-    public static Task Track(
+    public static Task Send(
         this DevAllAnalytics sdk,
         string message = "m",
         string category = "test",
