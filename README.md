@@ -1,5 +1,7 @@
 ﻿# 📊 DevAllAnalytics (C# SDK)
 
+Dashboard e planos: https://analytics.devalltech.com.br
+
 **SDK oficial da DevAll Tech para envio de eventos para a plataforma DevAll Analytics.**  
 Capture logs, erros, métricas e comportamentos dos seus aplicativos com facilidade em aplicações .NET.
 

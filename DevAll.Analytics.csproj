@@ -15,7 +15,7 @@
     <PackageTags>analytics;logging;monitoring;devall</PackageTags>
     <RepositoryUrl>https://github.com/DevAllTech/DevAll.Analytics</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/DevAllTech/DevAll.Analytics</PackageProjectUrl>
+    <PackageProjectUrl>https://analytics.devalltech.com.br</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
